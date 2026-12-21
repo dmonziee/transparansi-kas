@@ -242,8 +242,8 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col text-slate-900">
-      <header className="no-print sticky top-0 z-40 border-b border-orange-950/40 bg-gradient-to-r from-[#2A130C] via-[#7C2D12] to-[#991B1B] shadow-lg shadow-orange-950/20 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <header className="no-print sticky top-0 z-40 border-b border-orange-950/40 bg-[#7C2D12] bg-gradient-to-r from-[#2A130C] via-[#7C2D12] to-[#991B1B] shadow-lg shadow-orange-950/20 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-3 sm:gap-8 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => {
@@ -252,11 +252,11 @@ export default function App() {
             }}
             className="flex items-center gap-2.5 whitespace-nowrap shrink-0 text-left"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-orange-950 shadow-md shadow-black/25 ring-1 ring-white/40">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-amber-400 bg-gradient-to-br from-amber-300 sm:h-10 sm:w-10 via-amber-400 to-orange-500 text-orange-950 shadow-md shadow-black/25 ring-1 ring-white/40">
               <Wallet className="h-5 w-5" strokeWidth={2.4} />
             </span>
             <span className="leading-tight">
-              <span className="block text-base font-extrabold tracking-tight text-white sm:text-lg">
+              <span className="block text-[13px] font-extrabold tracking-tight text-white min-[400px]:text-base sm:text-lg">
                 TRANSPARANSI KAS
               </span>
               <span className="hidden text-[11px] font-medium text-amber-100/80 sm:block">
@@ -300,7 +300,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setView((v) => (v === 'public' ? 'admin' : 'public'))}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-2 text-xs font-bold text-orange-950 shadow-md shadow-black/20 transition-transform hover:scale-[1.03] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 rounded-full bg-amber-400 bg-gradient-to-r from-amber-400 to-orange-500 px-3 py-2 text-[11px] font-bold text-orange-950 sm:gap-1.5 sm:px-4 sm:text-xs shadow-md shadow-black/20 transition-transform hover:scale-[1.03] whitespace-nowrap shrink-0"
             >
               <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2.6} />
               {view === 'admin' ? 'Halaman Publik' : 'Panel Admin'}

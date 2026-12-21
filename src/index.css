@@ -8,9 +8,28 @@
   --color-forest-800: #9A3412;
   --color-forest-700: #B45309;
   --color-forest-50: #FBF3E4;
+  --color-slate-50: #F8FAFC; --color-slate-100: #F1F5F9; --color-slate-200: #E2E8F0;
+  --color-slate-300: #CBD5E1; --color-slate-400: #94A3B8; --color-slate-500: #64748B;
+  --color-slate-600: #475569; --color-slate-700: #334155; --color-slate-800: #1E293B;
+  --color-slate-900: #0F172A; --color-slate-950: #020617;
+  --color-amber-50: #FFFBEB; --color-amber-100: #FEF3C7; --color-amber-200: #FDE68A;
+  --color-amber-300: #FCD34D; --color-amber-400: #FBBF24; --color-amber-500: #F59E0B;
+  --color-amber-600: #D97706; --color-amber-700: #B45309; --color-amber-800: #92400E;
+  --color-amber-900: #78350F; --color-amber-950: #451A03;
+  --color-orange-50: #FFF7ED; --color-orange-100: #FFEDD5; --color-orange-200: #FED7AA;
+  --color-orange-300: #FDBA74; --color-orange-400: #FB923C; --color-orange-500: #F97316;
+  --color-orange-600: #EA580C; --color-orange-700: #C2410C; --color-orange-800: #9A3412;
+  --color-orange-900: #7C2D12; --color-orange-950: #431407;
+  --color-red-50: #FEF2F2; --color-red-100: #FEE2E2; --color-red-200: #FECACA;
+  --color-red-300: #FCA5A5; --color-red-400: #F87171; --color-red-500: #EF4444;
+  --color-red-600: #DC2626; --color-red-700: #B91C1C; --color-red-800: #991B1B;
+  --color-red-900: #7F1D1D; --color-red-950: #450A0A;
+  --color-blue-50: #EFF6FF; --color-blue-100: #DBEAFE; --color-blue-200: #BFDBFE;
+  --color-blue-600: #2563EB; --color-blue-700: #1D4ED8;
 }
 
 @layer base {
+  :root { color-scheme: light only; }
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -18,6 +37,7 @@
 
   body {
     color: #0f172a;
+    background-color: #FAF3EA;
     background:
       radial-gradient(1100px 520px at 85% -10%, rgba(217, 119, 6, 0.16), transparent 60%),
       radial-gradient(900px 480px at -10% 0%, rgba(245, 158, 11, 0.12), transparent 55%),
@@ -52,7 +72,9 @@
 .hero-surface {
   position: relative;
   overflow: hidden;
-  background:
+  background-color: #7C2D12;
+  color: #FFFFFF;
+  background-image:
     radial-gradient(620px 320px at 88% -20%, rgba(245, 158, 11, 0.45), transparent 60%),
     radial-gradient(520px 300px at -10% 115%, rgba(245, 158, 11, 0.35), transparent 60%),
     linear-gradient(125deg, #2A130C 0%, #7C2D12 38%, #B45309 72%, #B91C1C 115%);
@@ -83,7 +105,8 @@
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.85);
+  background-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.75);
   box-shadow:
