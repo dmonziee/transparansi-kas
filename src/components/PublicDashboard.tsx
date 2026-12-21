@@ -116,7 +116,7 @@ export function PublicDashboard({
   return (
     <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-8 sm:px-6 lg:px-8 print-container">
       {/* Banner Jujur Jika Firebase Belum Terkonfigurasi / Belum Terhubung */}
-      {!fbStatus.connected && (
+      {!fbStatus.connected && !loading && (
         <div className="no-print flex flex-col gap-4 rounded-xl border border-amber-300 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-800" />

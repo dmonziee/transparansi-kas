@@ -671,7 +671,7 @@ export function AdminPanel({
 
             <div className="glass-card overflow-hidden rounded-3xl">
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[960px] text-left text-xs">
+                <table className="w-full min-w-[840px] text-left text-xs">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-50 font-semibold text-slate-600">
                       <th className="px-4 py-3">Nomor & Tanggal</th>
@@ -798,9 +798,12 @@ export function AdminPanel({
                                             setActionError(err instanceof Error ? err.message : 'Gagal.');
                                           }
                                         }}
+                                        title="Arsipkan transaksi"
+                                        aria-label="Arsipkan transaksi"
                                         className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
                                       >
                                         <Archive className="h-3 w-3" />
+                                        Arsipkan
                                       </button>
                                     </>
                                   )}
