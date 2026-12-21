@@ -128,7 +128,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-slate-200 bg-white p-6 space-y-5"
+      className="glass-card rounded-3xl p-6 space-y-5"
     >
       <div className="border-b border-slate-100 pb-4">
         <h2 className="text-lg font-semibold text-slate-900">

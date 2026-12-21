@@ -230,9 +230,9 @@ export function AdminPanel({
 
     return (
       <div className="mx-auto flex min-h-[75vh] max-w-md flex-col justify-center px-4 py-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm space-y-6">
+        <div className="glass-card rise rounded-3xl p-7 space-y-6">
           <div className="space-y-2 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#F0F7F2] text-[#14532D]">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-lg shadow-emerald-700/30">
               <Lock className="h-6 w-6" />
             </div>
             <h1 className="text-xl font-bold text-slate-900">Login Panel Admin</h1>
@@ -292,7 +292,7 @@ export function AdminPanel({
             <button
               type="submit"
               disabled={authBusy || !fbStatus.configured}
-              className="w-full rounded-lg bg-[#14532D] py-2.5 text-sm font-semibold text-white hover:bg-[#166534] disabled:opacity-50"
+              className="w-full rounded-xl bg-gradient-to-r from-emerald-700 to-teal-600 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-700/25 transition-transform hover:scale-[1.01] disabled:opacity-50"
             >
               {authBusy ? 'Memverifikasi...' : 'Masuk dengan Firebase Auth'}
             </button>
@@ -423,14 +423,14 @@ export function AdminPanel({
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row lg:px-8">
       <aside className="no-print w-full shrink-0 lg:w-64">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-4">
-          <div className="border-b border-slate-100 pb-3">
-            <p className="text-xs font-semibold text-[#14532D]">Panel Administrator</p>
-            <p className="mt-0.5 truncate text-sm font-medium text-slate-900">{session.fullName}</p>
-            <p className="truncate text-[11px] text-slate-500">{session.email}</p>
+        <div className="hero-surface rounded-3xl p-4 space-y-4 text-white shadow-xl shadow-emerald-900/25 lg:sticky lg:top-24">
+          <div className="relative z-10 border-b border-white/15 pb-3">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-300">Panel Administrator</p>
+            <p className="mt-0.5 truncate text-sm font-bold text-white">{session.fullName}</p>
+            <p className="truncate text-[11px] text-emerald-100/80">{session.email}</p>
           </div>
 
-          <nav className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
+          <nav className="relative z-10 flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -444,10 +444,10 @@ export function AdminPanel({
                     setActionNotice(null);
                     setSettingsMsg(null);
                   }}
-                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#14532D] text-white'
-                      : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-emerald-950 shadow-md shadow-black/25'
+                      : 'text-emerald-50/85 hover:bg-white/12 hover:text-white'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -457,7 +457,7 @@ export function AdminPanel({
             })}
           </nav>
 
-          <div className="border-t border-slate-100 pt-3 flex flex-col gap-2">
+          <div className="relative z-10 border-t border-white/15 pt-3 flex flex-col gap-2">
             <button
               type="button"
               onClick={async () => {
@@ -477,7 +477,7 @@ export function AdminPanel({
                 }
               }}
               disabled={busyAction}
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white/20 disabled:opacity-50"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Rekonsiliasi Saldo
@@ -485,7 +485,7 @@ export function AdminPanel({
             <button
               type="button"
               onClick={() => void onLogout()}
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-rose-500/80"
             >
               <LogOut className="h-3.5 w-3.5" />
               Keluar
@@ -511,7 +511,7 @@ export function AdminPanel({
           <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h1 className="text-xl font-bold text-slate-900">Dashboard Admin</h1>
+                <h1 className="text-gradient text-2xl font-extrabold tracking-tight">Dashboard Admin</h1>
                 <p className="text-xs text-slate-500">
                   Saldo diperbarui secara atomik lewat Cloud Firestore <code className="font-mono">runTransaction()</code>.
                 </p>
@@ -534,18 +534,18 @@ export function AdminPanel({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-2 xl:grid-cols-4">
-              <div className="bg-[#14532D] p-5 text-white">
-                <p className="text-xs text-emerald-100/90">Saldo Resmi Publik</p>
-                <p className="mt-1.5 font-mono text-xl font-bold tabular-nums">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="hero-surface lift rounded-3xl p-5 text-white shadow-lg shadow-emerald-900/20">
+                <p className="relative z-10 text-xs font-bold uppercase tracking-wide text-emerald-100/90">Saldo Resmi Publik</p>
+                <p className="relative z-10 mt-1.5 font-mono text-xl font-bold tabular-nums">
                   {formatIDR(publicSummary.balance)}
                 </p>
-                <p className="mt-1 text-[11px] text-emerald-100/80">
+                <p className="relative z-10 mt-1 text-[11px] text-emerald-100/80">
                   {publicSummary.transactionCount} transaksi tampil publik
                 </p>
               </div>
-              <div className="bg-white p-5">
-                <p className="text-xs text-slate-500">Saldo Admin (+Draf)</p>
+              <div className="glass-card lift rounded-3xl p-5">
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Saldo Admin (+Draf)</p>
                 <p className="mt-1.5 font-mono text-xl font-bold text-slate-900 tabular-nums">
                   {formatIDR(adminSummary.balance)}
                 </p>
@@ -553,15 +553,15 @@ export function AdminPanel({
                   {adminSummary.transactionCount} transaksi aktif total
                 </p>
               </div>
-              <div className="bg-white p-5">
-                <p className="text-xs text-slate-500">Total Pemasukan Aktif</p>
+              <div className="glass-card lift rounded-3xl p-5">
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Total Pemasukan Aktif</p>
                 <p className="mt-1.5 font-mono text-xl font-bold text-[#15803D] tabular-nums">
                   {formatIDR(adminSummary.totalIncome, true)}
                 </p>
                 <p className="mt-1 text-[11px] text-slate-500">{adminSummary.incomeCount} transaksi</p>
               </div>
-              <div className="bg-white p-5">
-                <p className="text-xs text-slate-500">Total Pengeluaran Aktif</p>
+              <div className="glass-card lift rounded-3xl p-5">
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Total Pengeluaran Aktif</p>
                 <p className="mt-1.5 font-mono text-xl font-bold text-[#B91C1C] tabular-nums">
                   -{formatIDR(adminSummary.totalExpense)}
                 </p>
@@ -570,7 +570,7 @@ export function AdminPanel({
             </div>
 
             <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+              <div className="glass-card overflow-hidden rounded-3xl">
                 <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
                   <h2 className="text-sm font-semibold text-slate-900">Transaksi Terbaru</h2>
                   <button
@@ -613,7 +613,7 @@ export function AdminPanel({
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+              <div className="glass-card overflow-hidden rounded-3xl">
                 <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
                   <h2 className="text-sm font-semibold text-slate-900">Riwayat Aktivitas Terbaru</h2>
                   <button
@@ -669,7 +669,7 @@ export function AdminPanel({
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div className="glass-card overflow-hidden rounded-3xl">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[960px] text-left text-xs">
                   <thead>
@@ -856,7 +856,7 @@ export function AdminPanel({
                 Koleksi Firestore <code className="font-mono">transparansi_audit_logs</code> bersifat append-only (tidak dapat diubah atau dihapus).
               </p>
             </div>
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div className="glass-card overflow-hidden rounded-3xl">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[700px] text-left text-xs">
                   <thead>
@@ -898,7 +898,7 @@ export function AdminPanel({
         {activeTab === 'settings' && (
           <form
             onSubmit={handleSettingsSave}
-            className="rounded-xl border border-slate-200 bg-white p-6 space-y-5"
+            className="glass-card rounded-3xl p-6 space-y-5"
           >
             <div className="border-b border-slate-100 pb-4">
               <h1 className="text-lg font-semibold text-slate-900">Informasi Kegiatan</h1>
@@ -1004,7 +1004,7 @@ export function AdminPanel({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true">
           <form
             onSubmit={handleConfirmEdit}
-            className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl space-y-4"
+            className="w-full max-w-md glass-card rounded-3xl p-6 shadow-xl space-y-4"
           >
             <div className="flex items-start justify-between">
               <h2 className="text-base font-semibold text-slate-900">
@@ -1060,7 +1060,7 @@ export function AdminPanel({
       {/* Modal Pembatalan */}
       {cancelTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true">
-          <form onSubmit={handleConfirmCancel} className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl space-y-4">
+          <form onSubmit={handleConfirmCancel} className="w-full max-w-md glass-card rounded-3xl p-6 shadow-xl space-y-4">
             <div className="flex items-start justify-between">
               <h2 className="text-base font-semibold text-slate-900">
                 Batalkan {cancelTarget.transactionNumber}
@@ -1091,7 +1091,7 @@ export function AdminPanel({
       {/* Modal Koreksi */}
       {correctTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true">
-          <form onSubmit={handleConfirmCorrect} className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto">
+          <form onSubmit={handleConfirmCorrect} className="w-full max-w-lg glass-card rounded-3xl p-6 shadow-xl space-y-4 max-h-[92vh] overflow-y-auto">
             <div className="flex items-start justify-between">
               <h2 className="text-base font-semibold text-slate-900">
                 Koreksi {correctTarget.transactionNumber}

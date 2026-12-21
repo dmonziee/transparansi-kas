@@ -88,10 +88,10 @@ export function ReportsSection({
   };
 
   return (
-    <section id="laporan" className="space-y-6">
-      <div className="flex flex-col gap-4 border-b border-slate-200 pb-4 lg:flex-row lg:items-end lg:justify-between">
+    <section id="laporan" className="rise rise-3 space-y-6">
+      <div className="flex flex-col gap-4 pb-1 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">{title}</h2>
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">{title}</h2>
           <p className="mt-1 text-sm text-slate-600">
             Ringkasan saldo bersumber langsung dari dokumen Firestore otoritatif (zona waktu Asia/Jakarta).
           </p>
@@ -143,32 +143,32 @@ export function ReportsSection({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:grid-cols-3">
-        <div className="bg-white p-5">
-          <p className="text-xs font-medium text-slate-500">Total Pemasukan</p>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="glass-card lift rounded-3xl p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Total Pemasukan</p>
           <p className="mt-1.5 font-mono text-2xl font-bold text-[#15803D] tabular-nums">
             {formatIDR(summary.totalIncome, true)}
           </p>
           <p className="mt-1 text-xs text-slate-500">{summary.incomeCount} transaksi masuk</p>
         </div>
-        <div className="bg-white p-5">
-          <p className="text-xs font-medium text-slate-500">Total Pengeluaran</p>
+        <div className="glass-card lift rounded-3xl p-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Total Pengeluaran</p>
           <p className="mt-1.5 font-mono text-2xl font-bold text-[#B91C1C] tabular-nums">
             -{formatIDR(summary.totalExpense)}
           </p>
           <p className="mt-1 text-xs text-slate-500">{summary.expenseCount} transaksi keluar</p>
         </div>
-        <div className="bg-[#F0F7F2] p-5">
-          <p className="text-xs font-medium text-[#14532D]">Saldo Akhir</p>
-          <p className="mt-1.5 font-mono text-2xl font-bold text-[#14532D] tabular-nums">
+        <div className="hero-surface lift rounded-3xl p-5 text-white shadow-lg shadow-emerald-900/20">
+          <p className="relative z-10 text-xs font-bold uppercase tracking-wide text-emerald-100">Saldo Akhir</p>
+          <p className="relative z-10 mt-1.5 font-mono text-2xl font-bold text-white tabular-nums">
             {formatIDR(summary.balance)}
           </p>
-          <p className="mt-1 text-xs text-slate-600">Dihitung via transaksi atomik Firestore</p>
+          <p className="relative z-10 mt-1 text-xs text-emerald-100/85">Dihitung via transaksi atomik Firestore</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-2">
+        <div className="glass-card rounded-3xl p-5 lg:col-span-2">
           <h3 className="text-sm font-semibold text-slate-900">
             Perbandingan Pemasukan dan Pengeluaran
           </h3>
@@ -213,7 +213,7 @@ export function ReportsSection({
           )}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 space-y-5">
+        <div className="glass-card rounded-3xl p-5 space-y-5">
           <div>
             <h3 className="text-sm font-semibold text-slate-900">Komposisi per Kategori</h3>
             <p className="mt-0.5 text-xs text-slate-500">Distribusi sumber dana & penggunaan</p>
@@ -285,7 +285,7 @@ export function ReportsSection({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-hidden glass-card rounded-3xl">
         <div className="border-b border-slate-200 px-5 py-3.5">
           <h3 className="text-sm font-semibold text-slate-900">
             Tabel Rekapitulasi {PERIOD_TABS.find((t) => t.id === granularity)?.label}

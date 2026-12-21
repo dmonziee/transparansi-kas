@@ -6,8 +6,13 @@ import {
   FileText,
   FilterX,
   Flame,
+  Landmark,
+  ReceiptText,
   Search,
+  TrendingDown,
+  TrendingUp,
   Users,
+  Wallet,
 } from 'lucide-react';
 import {
   buildLedgerDisplayRows,
@@ -144,13 +149,14 @@ export function PublicDashboard({
       )}
 
       {/* Bagian 1-3: Saldo Kas Saat Ini, Total Pemasukan, Total Pengeluaran */}
-      <section id="ringkasan" className="space-y-6">
+      <section id="ringkasan" className="rise space-y-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-[#14532D]">
+            <p className="inline-flex items-center gap-2 rounded-full bg-emerald-700/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#14532D] ring-1 ring-emerald-700/20">
+              <span className="live-dot h-2 w-2 rounded-full bg-emerald-500" />
               Laporan Keuangan Terbuka · {settings?.committeeName || 'Panitia Kegiatan Masyarakat'}
             </p>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl [text-wrap:balance]">
+            <h1 className="text-gradient mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl [text-wrap:balance]">
               {settings?.eventName || 'TRANSPARANSI KAS'}
             </h1>
             {settings?.eventDescription && (
@@ -166,38 +172,79 @@ export function PublicDashboard({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 lg:grid-cols-12">
-          <div className="flex flex-col justify-between bg-[#14532D] p-6 text-white sm:p-7 lg:col-span-5">
-            <div>
-              <p className="text-xs font-medium text-emerald-100/90">Saldo Kas Saat Ini</p>
-              <p className="mt-2 font-mono text-3xl font-bold tracking-tight tabular-nums sm:text-4xl">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="hero-surface flex flex-col justify-between rounded-3xl p-6 text-white shadow-xl shadow-emerald-900/25 ring-1 ring-emerald-950/20 sm:p-8 lg:col-span-5">
+            <div className="relative z-10">
+              <div className="flex items-center justify-between gap-3">
+                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-100/90">
+                  <Wallet className="h-4 w-4 text-amber-300" />
+                  Saldo Kas Saat Ini
+                </p>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/25 backdrop-blur">
+                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-300" />
+                  LIVE
+                </span>
+              </div>
+              <p className="mt-3 font-mono text-4xl font-bold tracking-tight tabular-nums drop-shadow-sm sm:text-5xl">
                 {loading ? 'Memuat...' : formatIDR(summary.balance)}
               </p>
+              <div className="mt-5 space-y-1.5">
+                <div className="flex items-center justify-between text-[11px] font-medium text-emerald-100/85">
+                  <span>Pemasukan vs Pengeluaran</span>
+                  <span className="font-mono tabular-nums">
+                    {summary.totalIncome + summary.totalExpense > 0
+                      ? `${Math.round((summary.totalIncome / (summary.totalIncome + summary.totalExpense)) * 100)}% masuk`
+                      : 'Belum ada arus kas'}
+                  </span>
+                </div>
+                <div className="h-2 overflow-hidden rounded-full bg-white/20">
+                  <div
+                    className="ratio-bar h-full rounded-full transition-all duration-700"
+                    style={{
+                      width: `${
+                        summary.totalIncome + summary.totalExpense > 0
+                          ? Math.max(4, Math.round((summary.totalIncome / (summary.totalIncome + summary.totalExpense)) * 100))
+                          : 0
+                      }%`,
+                    }}
+                  />
+                </div>
+              </div>
             </div>
-            <p className="mt-5 text-xs text-emerald-100/80">
+            <p className="relative z-10 mt-6 inline-flex items-center gap-1.5 text-xs text-emerald-100/85">
+              <Landmark className="h-3.5 w-3.5 shrink-0 text-amber-300" />
               Sumber saldo: dokumen otoritatif Cloud Firestore (bukan hitung ulang browser)
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-px bg-slate-200 sm:grid-cols-3 lg:col-span-7">
-            <div className="bg-white p-5 sm:p-6">
-              <p className="text-xs font-medium text-slate-500">Total Pemasukan</p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
+            <div className="glass-card lift rounded-3xl p-5 sm:p-6">
+              <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-green-600 text-white shadow-md shadow-emerald-600/30">
+                <TrendingUp className="h-5 w-5" strokeWidth={2.5} />
+              </span>
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Total Pemasukan</p>
               <p className="mt-1.5 font-mono text-xl font-bold text-[#15803D] tabular-nums sm:text-2xl">
                 {loading ? '...' : formatIDR(summary.totalIncome, true)}
               </p>
               <p className="mt-1 text-xs text-slate-500">{summary.incomeCount} transaksi masuk</p>
             </div>
 
-            <div className="bg-white p-5 sm:p-6">
-              <p className="text-xs font-medium text-slate-500">Total Pengeluaran</p>
+            <div className="glass-card lift rounded-3xl p-5 sm:p-6">
+              <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-400 to-red-600 text-white shadow-md shadow-red-600/30">
+                <TrendingDown className="h-5 w-5" strokeWidth={2.5} />
+              </span>
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Total Pengeluaran</p>
               <p className="mt-1.5 font-mono text-xl font-bold text-[#B91C1C] tabular-nums sm:text-2xl">
                 {loading ? '...' : `-${formatIDR(summary.totalExpense)}`}
               </p>
               <p className="mt-1 text-xs text-slate-500">{summary.expenseCount} transaksi keluar</p>
             </div>
 
-            <div className="bg-white p-5 sm:p-6">
-              <p className="text-xs font-medium text-slate-500">Jumlah Transaksi</p>
+            <div className="glass-card lift rounded-3xl p-5 sm:p-6">
+              <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-md shadow-orange-500/30">
+                <ReceiptText className="h-5 w-5" strokeWidth={2.5} />
+              </span>
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Jumlah Transaksi</p>
               <p className="mt-1.5 font-mono text-xl font-bold text-slate-900 tabular-nums sm:text-2xl">
                 {loading ? '...' : summary.transactionCount}
               </p>
@@ -208,10 +255,13 @@ export function PublicDashboard({
       </section>
 
       {/* Bagian 4 & 5: Riwayat Transaksi Terbaru & Tombol Bukti */}
-      <section id="transaksi" className="space-y-4">
-        <div className="flex flex-col gap-2 border-b border-slate-200 pb-3 sm:flex-row sm:items-end sm:justify-between">
+      <section id="transaksi" className="rise rise-2 space-y-4">
+        <div className="flex flex-col gap-2 pb-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight text-slate-900">
+            <h2 className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight text-slate-900">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/25">
+                <ReceiptText className="h-4.5 w-4.5" />
+              </span>
               Riwayat Transaksi Publik
             </h2>
             <p className="mt-0.5 text-sm text-slate-600">
@@ -230,7 +280,7 @@ export function PublicDashboard({
           )}
         </div>
 
-        <div className="no-print rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+        <div className="no-print glass-card rounded-3xl p-4 space-y-3 sm:p-5">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -344,11 +394,11 @@ export function PublicDashboard({
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="glass-card overflow-hidden rounded-3xl">
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[820px] text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
+                <tr className="border-b border-emerald-100 bg-gradient-to-r from-emerald-50 via-teal-50 to-amber-50 text-xs font-bold uppercase tracking-wide text-emerald-900">
                   <th className="px-4 py-3">Nomor</th>
                   <th className="px-3 py-3">Tanggal</th>
                   <th className="px-3 py-3">Jenis & Kategori</th>
@@ -381,7 +431,7 @@ export function PublicDashboard({
                   filtered.map((tx) => {
                     const showEvidenceBtn = Boolean(tx.evidenceApproved && tx.evidenceUrl);
                     return (
-                      <tr key={tx.id} className="transition-colors hover:bg-slate-50/80">
+                      <tr key={tx.id} className="transition-colors hover:bg-emerald-50/70">
                         <td className="px-4 py-3 font-mono text-xs text-slate-600 whitespace-nowrap">
                           {tx.transactionNumber}
                         </td>
@@ -506,11 +556,11 @@ export function PublicDashboard({
       />
 
       {/* Informasi Kegiatan */}
-      <section id="kegiatan" className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+      <section id="kegiatan" className="rise rise-4 glass-card rounded-3xl p-6 sm:p-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-7">
-            <p className="text-xs font-medium text-[#14532D]">Informasi Kegiatan</p>
-            <h2 className="text-xl font-semibold text-slate-900">
+            <p className="inline-flex rounded-full bg-amber-400/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-700 ring-1 ring-amber-500/25">Informasi Kegiatan</p>
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
               {settings?.eventName || 'Kegiatan Panitia Masyarakat'}
             </h2>
             <p className="max-w-prose text-sm leading-relaxed text-slate-600">
@@ -559,7 +609,7 @@ export function PublicDashboard({
                 </div>
                 <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="h-full rounded-full bg-[#15803D] transition-all duration-300"
+                    className="ratio-bar h-full rounded-full transition-all duration-700"
                     style={{ width: `${targetProgress}%` }}
                   />
                 </div>
