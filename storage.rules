@@ -1,0 +1,54 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && firestore.exists(/databases/(default)/documents/transparansi_admins/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/transparansi_admins/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isValidEvidenceFile() {
+      return request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && (
+          request.resource.contentType == 'image/jpeg'
+          || request.resource.contentType == 'image/png'
+          || request.resource.contentType == 'image/webp'
+          || request.resource.contentType == 'application/pdf'
+        );
+    }
+
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Bukti transaksi yang telah disetujui untuk dipublikasikan
+    match /evidence/public/{txId}/{fileName} {
+      allow read: if isAdmin()
+        || (
+          firestore.exists(/databases/(default)/documents/transparansi_transactions/$(txId))
+          && firestore.get(/databases/(default)/documents/transparansi_transactions/$(txId)).data.publicationStatus == 'published'
+          && firestore.get(/databases/(default)/documents/transparansi_transactions/$(txId)).data.recordStatus == 'active'
+          && firestore.get(/databases/(default)/documents/transparansi_transactions/$(txId)).data.evidenceApproved == true
+        );
+      allow create: if isAdmin() && isValidEvidenceFile();
+      allow update: if isAdmin() && isValidEvidenceFile();
+      allow delete: if false;
+    }
+
+    // Bukti transaksi privat (draf / belum disetujui untuk publik)
+    match /evidence/private/{txId}/{fileName} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidEvidenceFile();
+      allow update: if isAdmin() && isValidEvidenceFile();
+      allow delete: if false;
+    }
+  }
+}

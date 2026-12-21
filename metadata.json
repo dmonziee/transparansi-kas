@@ -1,0 +1,6 @@
+{
+  "name": "TRANSPARANSI KAS",
+  "description": "Aplikasi pengelolaan dan transparansi keuangan panitia kegiatan masyarakat dengan pelaporan publik real-time, bukti transaksi terkurasi, dan audit log lengkap.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

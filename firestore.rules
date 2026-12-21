@@ -1,0 +1,331 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Default-deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Helper Functions
+    // =========================================================================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Verifikasi admin tunggal melalui dokumen /transparansi_admins/{uid} dengan role == 'admin'
+    // (dibuat langsung melalui Firebase Console / Admin SDK — tidak bisa didaftarkan oleh klien)
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/transparansi_admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/transparansi_admins/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasAll([
+          'transactionNumber',
+          'transactionDate',
+          'transactionType',
+          'category',
+          'description',
+          'amount',
+          'paymentMethod',
+          'publicationStatus',
+          'recordStatus',
+          'evidenceRedacted',
+          'evidenceApproved',
+          'idempotencyKey',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'transactionNumber',
+          'transactionDate',
+          'transactionType',
+          'category',
+          'description',
+          'sourceOrRecipient',
+          'amount',
+          'paymentMethod',
+          'balanceAfterPublic',
+          'balanceAfterAdmin',
+          'evidenceStoragePath',
+          'evidenceUrl',
+          'evidenceMimeType',
+          'evidenceOriginalName',
+          'evidenceRedacted',
+          'evidenceApproved',
+          'publicationStatus',
+          'recordStatus',
+          'cancellationReason',
+          'correctionReference',
+          'idempotencyKey',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.transactionNumber is string
+        && data.transactionNumber.size() >= 6
+        && data.transactionNumber.size() <= 32
+        && data.transactionNumber.matches('^TRX-[0-9]{8}-[A-Z0-9]{4,8}$')
+        && data.transactionDate is string
+        && data.transactionDate.size() == 10
+        && data.transactionDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && (data.transactionType == 'income' || data.transactionType == 'expense')
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 100
+        && data.description is string && data.description.size() >= 3 && data.description.size() <= 500
+        && isValidOptionalString(data, 'sourceOrRecipient', 160)
+        && data.amount is int && data.amount > 0 && data.amount <= 1000000000000
+        && data.paymentMethod is string && data.paymentMethod.size() >= 2 && data.paymentMethod.size() <= 80
+        && (!('balanceAfterPublic' in data) || data.balanceAfterPublic == null || data.balanceAfterPublic is int)
+        && (!('balanceAfterAdmin' in data) || data.balanceAfterAdmin == null || data.balanceAfterAdmin is int)
+        && isValidOptionalString(data, 'evidenceStoragePath', 400)
+        && isValidOptionalString(data, 'evidenceUrl', 1500)
+        && isValidOptionalString(data, 'evidenceMimeType', 100)
+        && isValidOptionalString(data, 'evidenceOriginalName', 200)
+        && data.evidenceRedacted is bool
+        && data.evidenceApproved is bool
+        && (data.publicationStatus == 'draft' || data.publicationStatus == 'published' || data.publicationStatus == 'archived')
+        && (data.recordStatus == 'active' || data.recordStatus == 'cancelled')
+        && isValidOptionalString(data, 'cancellationReason', 400)
+        && isValidOptionalString(data, 'correctionReference', 128)
+        && data.idempotencyKey is string && data.idempotencyKey.size() >= 8 && data.idempotencyKey.size() <= 128
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSummary(data) {
+      return data.keys().hasAll([
+          'totalIncome',
+          'totalExpense',
+          'balance',
+          'transactionCount',
+          'incomeCount',
+          'expenseCount',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'totalIncome',
+          'totalExpense',
+          'balance',
+          'transactionCount',
+          'incomeCount',
+          'expenseCount',
+          'updatedAt'
+        ])
+        && data.totalIncome is int && data.totalIncome >= 0
+        && data.totalExpense is int && data.totalExpense >= 0
+        && data.balance is int
+        && data.balance == data.totalIncome - data.totalExpense
+        && data.transactionCount is int && data.transactionCount >= 0
+        && data.incomeCount is int && data.incomeCount >= 0
+        && data.expenseCount is int && data.expenseCount >= 0
+        && data.transactionCount == data.incomeCount + data.expenseCount
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['adminUid', 'adminEmail', 'action', 'timestamp'])
+        && data.keys().hasOnly([
+          'adminUid',
+          'adminEmail',
+          'action',
+          'transactionId',
+          'notes',
+          'oldValue',
+          'newValue',
+          'timestamp'
+        ])
+        && data.adminUid is string && data.adminUid == request.auth.uid && data.adminUid.size() <= 128
+        && data.adminEmail is string && data.adminEmail.size() >= 3 && data.adminEmail.size() <= 160
+        && data.action in [
+          'CREATE_INCOME',
+          'CREATE_EXPENSE',
+          'EDIT_DESCRIPTION',
+          'PUBLISH',
+          'UNPUBLISH',
+          'ARCHIVE',
+          'CANCEL',
+          'CORRECT',
+          'APPROVE_EVIDENCE',
+          'UPDATE_SETTINGS',
+          'RECOMPUTE_BALANCE'
+        ]
+        && isValidOptionalString(data, 'transactionId', 128)
+        && isValidOptionalString(data, 'notes', 600)
+        && (!('oldValue' in data) || data.oldValue == null || data.oldValue is map)
+        && (!('newValue' in data) || data.newValue == null || data.newValue is map)
+        && data.timestamp == request.time;
+    }
+
+    function isValidEventSettings(data) {
+      return data.keys().hasAll(['eventName', 'committeeName', 'updatedAt'])
+        && data.keys().hasOnly([
+          'eventName',
+          'eventDescription',
+          'committeeName',
+          'eventStartDate',
+          'eventEndDate',
+          'fundraisingTarget',
+          'additionalInfo',
+          'updatedAt'
+        ])
+        && data.eventName is string && data.eventName.size() >= 2 && data.eventName.size() <= 180
+        && isValidOptionalString(data, 'eventDescription', 2000)
+        && data.committeeName is string && data.committeeName.size() >= 2 && data.committeeName.size() <= 180
+        && isValidOptionalString(data, 'eventStartDate', 10)
+        && isValidOptionalString(data, 'eventEndDate', 10)
+        && (!('fundraisingTarget' in data) || data.fundraisingTarget == null || (data.fundraisingTarget is int && data.fundraisingTarget >= 0))
+        && isValidOptionalString(data, 'additionalInfo', 2000)
+        && data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // /transparansi_admins/{adminUid} — Hanya administrator sendiri yang dapat membaca
+    // =========================================================================
+    match /transparansi_admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+
+    // =========================================================================
+    // /transparansi_summary/{summaryId} — Ringkasan saldo atomik
+    // =========================================================================
+    match /transparansi_summary/{summaryId} {
+      allow get: if isValidId(summaryId) && (summaryId == 'public' || (summaryId == 'admin' && isAdmin()));
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && (summaryId == 'public' || summaryId == 'admin')
+        && isValidSummary(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // /transparansi_transactions/{txId} — Buku kas (TANPA hapus permanen)
+    // =========================================================================
+    match /transparansi_transactions/{txId} {
+      allow get: if isValidId(txId)
+        && (isAdmin() || (existing().publicationStatus == 'published' && existing().recordStatus == 'active'));
+
+      allow list: if isAdmin()
+        || (resource.data.publicationStatus == 'published' && resource.data.recordStatus == 'active');
+
+      allow create: if isAdmin()
+        && isValidId(txId)
+        && isValidTransaction(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/transparansi_idempotency_keys/$(incoming().idempotencyKey));
+
+      allow update: if isAdmin()
+        && isValidId(txId)
+        && isValidTransaction(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().idempotencyKey == existing().idempotencyKey
+        && incoming().amount == existing().amount
+        && incoming().transactionType == existing().transactionType
+        && incoming().updatedAt == request.time
+        && (
+          // Aksi 1: Edit keterangan / kategori / pihak / metode
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'description',
+            'category',
+            'sourceOrRecipient',
+            'paymentMethod',
+            'transactionDate',
+            'updatedAt'
+          ])
+          // Aksi 2: Ubah status publikasi / persetujuan bukti / unggah bukti
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'publicationStatus',
+            'evidenceApproved',
+            'evidenceRedacted',
+            'evidenceStoragePath',
+            'evidenceUrl',
+            'evidenceMimeType',
+            'evidenceOriginalName',
+            'balanceAfterPublic',
+            'updatedAt'
+          ])
+          // Aksi 3: Pembatalan / koreksi (tanpa hapus permanen)
+          || (
+            existing().recordStatus == 'active'
+            && incoming().recordStatus == 'cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'recordStatus',
+              'publicationStatus',
+              'cancellationReason',
+              'updatedAt'
+            ])
+          )
+        );
+
+      // Penghapusan permanen dilarang mutlak
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // /transparansi_idempotency_keys/{keyId} — Pencegah transaksi ganda
+    // =========================================================================
+    match /transparansi_idempotency_keys/{keyId} {
+      allow get: if isAdmin() && isValidId(keyId);
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(keyId)
+        && incoming().keys().hasAll(['transactionId', 'createdBy', 'createdAt'])
+        && incoming().keys().hasOnly(['transactionId', 'createdBy', 'createdAt'])
+        && incoming().transactionId is string && isValidId(incoming().transactionId)
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // =========================================================================
+    // /transparansi_audit_logs/{logId} — Log audit permanen append-only
+    // =========================================================================
+    match /transparansi_audit_logs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(logId)
+        && isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+
+    // =========================================================================
+    // /transparansi_event_settings/{settingId} — Informasi kegiatan masyarakat
+    // =========================================================================
+    match /transparansi_event_settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'event';
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && settingId == 'event'
+        && isValidEventSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}

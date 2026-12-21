@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Satu akun administrator utama yang berwenang mengelola transaksi, bukti, dan pengaturan kegiatan.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Catatan pemasukan atau pengeluaran panitia. Tidak pernah dihapus permanen.",
+      "type": "object",
+      "properties": {
+        "transactionNumber": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^TRX-[0-9]{8}-[A-Z0-9]{4,8}$" },
+        "transactionDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "transactionType": { "type": "string", "enum": ["income", "expense"] },
+        "category": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 3, "maxLength": 500 },
+        "sourceOrRecipient": { "type": "string", "maxLength": 160 },
+        "amount": { "type": "integer" },
+        "paymentMethod": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "balanceAfterPublic": { "type": "integer" },
+        "balanceAfterAdmin": { "type": "integer" },
+        "evidenceStoragePath": { "type": "string", "maxLength": 400 },
+        "evidenceUrl": { "type": "string", "maxLength": 1500 },
+        "evidenceMimeType": { "type": "string", "maxLength": 100 },
+        "evidenceOriginalName": { "type": "string", "maxLength": 200 },
+        "evidenceRedacted": { "type": "boolean" },
+        "evidenceApproved": { "type": "boolean" },
+        "publicationStatus": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "recordStatus": { "type": "string", "enum": ["active", "cancelled"] },
+        "cancellationReason": { "type": "string", "maxLength": 400 },
+        "correctionReference": { "type": "string", "maxLength": 128 },
+        "idempotencyKey": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "transactionNumber",
+        "transactionDate",
+        "transactionType",
+        "category",
+        "description",
+        "amount",
+        "paymentMethod",
+        "publicationStatus",
+        "recordStatus",
+        "evidenceRedacted",
+        "evidenceApproved",
+        "idempotencyKey",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LedgerSummary": {
+      "title": "LedgerSummary",
+      "description": "Ringkasan saldo otoritatif yang diperbarui secara atomik lewat Firestore runTransaction atau Cloud Functions.",
+      "type": "object",
+      "properties": {
+        "totalIncome": { "type": "integer" },
+        "totalExpense": { "type": "integer" },
+        "balance": { "type": "integer" },
+        "transactionCount": { "type": "integer" },
+        "incomeCount": { "type": "integer" },
+        "expenseCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["totalIncome", "totalExpense", "balance", "transactionCount", "incomeCount", "expenseCount", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Catatan jejak audit permanen (append-only) untuk setiap perubahan admin.",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "adminEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "action": {
+          "type": "string",
+          "enum": [
+            "CREATE_INCOME",
+            "CREATE_EXPENSE",
+            "EDIT_DESCRIPTION",
+            "PUBLISH",
+            "UNPUBLISH",
+            "ARCHIVE",
+            "CANCEL",
+            "CORRECT",
+            "APPROVE_EVIDENCE",
+            "UPDATE_SETTINGS",
+            "RECOMPUTE_BALANCE"
+          ]
+        },
+        "transactionId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "oldValue": { "type": "object" },
+        "newValue": { "type": "object" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "adminEmail", "action", "timestamp"]
+    },
+    "IdempotencyKey": {
+      "title": "IdempotencyKey",
+      "description": "Kunci pencegah pencatatan ganda akibat pengiriman formulir berulang.",
+      "type": "object",
+      "properties": {
+        "transactionId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["transactionId", "createdBy", "createdAt"]
+    },
+    "EventSettings": {
+      "title": "EventSettings",
+      "description": "Informasi publik kegiatan panitia masyarakat.",
+      "type": "object",
+      "properties": {
+        "eventName": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "eventDescription": { "type": "string", "maxLength": 2000 },
+        "committeeName": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "eventStartDate": { "type": "string", "maxLength": 10 },
+        "eventEndDate": { "type": "string", "maxLength": 10 },
+        "fundraisingTarget": { "type": "integer" },
+        "additionalInfo": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventName", "committeeName", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/transparansi_admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Daftar tunggal administrator utama dengan role 'admin' (diisi lewat Firebase Console / Admin SDK)."
+    },
+    "/transparansi_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Buku kas utama pemasukan dan pengeluaran."
+    },
+    "/transparansi_summary/{summaryId}": {
+      "schema": { "$ref": "#/entities/LedgerSummary" },
+      "description": "Dokumen ringkasan saldo atomik: 'public' dan 'admin'."
+    },
+    "/transparansi_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Log audit permanen append-only."
+    },
+    "/transparansi_idempotency_keys/{keyId}": {
+      "schema": { "$ref": "#/entities/IdempotencyKey" },
+      "description": "Penjaga idempotensi transaksi anti-duplikat."
+    },
+    "/transparansi_event_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/EventSettings" },
+      "description": "Pengaturan informasi kegiatan (dokumen 'event')."
+    }
+  }
+}
