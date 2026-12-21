@@ -134,7 +134,7 @@ export function PublicDashboard({
           <button
             type="button"
             onClick={onOpenSetup}
-            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-[#14532D] px-4 py-2 text-xs font-medium text-white hover:bg-[#166534] sm:self-auto whitespace-nowrap"
+            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-[#7C2D12] px-4 py-2 text-xs font-medium text-white hover:bg-[#9A3412] sm:self-auto whitespace-nowrap"
           >
             <Flame className="h-3.5 w-3.5" />
             Petunjuk Konfigurasi
@@ -152,8 +152,8 @@ export function PublicDashboard({
       <section id="ringkasan" className="rise space-y-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 rounded-full bg-emerald-700/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#14532D] ring-1 ring-emerald-700/20">
-              <span className="live-dot h-2 w-2 rounded-full bg-emerald-500" />
+            <p className="inline-flex items-center gap-2 rounded-full bg-orange-800/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#7C2D12] ring-1 ring-orange-800/20">
+              <span className="live-dot h-2 w-2 rounded-full bg-orange-600" />
               Laporan Keuangan Terbuka · {settings?.committeeName || 'Panitia Kegiatan Masyarakat'}
             </p>
             <h1 className="text-gradient mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl [text-wrap:balance]">
@@ -173,15 +173,15 @@ export function PublicDashboard({
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="hero-surface flex flex-col justify-between rounded-3xl p-6 text-white shadow-xl shadow-emerald-900/25 ring-1 ring-emerald-950/20 sm:p-8 lg:col-span-5">
+          <div className="hero-surface flex flex-col justify-between rounded-3xl p-6 text-white shadow-xl shadow-orange-950/25 ring-1 ring-orange-950/20 sm:p-8 lg:col-span-5">
             <div className="relative z-10">
               <div className="flex items-center justify-between gap-3">
-                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-100/90">
+                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-100/90">
                   <Wallet className="h-4 w-4 text-amber-300" />
                   Saldo Kas Saat Ini
                 </p>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/25 backdrop-blur">
-                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-300" />
+                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-amber-300" />
                   LIVE
                 </span>
               </div>
@@ -189,7 +189,7 @@ export function PublicDashboard({
                 {loading ? 'Memuat...' : formatIDR(summary.balance)}
               </p>
               <div className="mt-5 space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-medium text-emerald-100/85">
+                <div className="flex items-center justify-between text-[11px] font-medium text-amber-100/85">
                   <span>Pemasukan vs Pengeluaran</span>
                   <span className="font-mono tabular-nums">
                     {summary.totalIncome + summary.totalExpense > 0
@@ -211,7 +211,7 @@ export function PublicDashboard({
                 </div>
               </div>
             </div>
-            <p className="relative z-10 mt-6 inline-flex items-center gap-1.5 text-xs text-emerald-100/85">
+            <p className="relative z-10 mt-6 inline-flex items-center gap-1.5 text-xs text-amber-100/85">
               <Landmark className="h-3.5 w-3.5 shrink-0 text-amber-300" />
               Sumber saldo: dokumen otoritatif Cloud Firestore (bukan hitung ulang browser)
             </p>
@@ -219,11 +219,11 @@ export function PublicDashboard({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
             <div className="glass-card lift rounded-3xl p-5 sm:p-6">
-              <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-green-600 text-white shadow-md shadow-emerald-600/30">
+              <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-md shadow-orange-700/30">
                 <TrendingUp className="h-5 w-5" strokeWidth={2.5} />
               </span>
               <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Total Pemasukan</p>
-              <p className="mt-1.5 font-mono text-xl font-bold text-[#15803D] tabular-nums sm:text-2xl">
+              <p className="mt-1.5 font-mono text-xl font-bold text-[#B45309] tabular-nums sm:text-2xl">
                 {loading ? '...' : formatIDR(summary.totalIncome, true)}
               </p>
               <p className="mt-1 text-xs text-slate-500">{summary.incomeCount} transaksi masuk</p>
@@ -259,7 +259,7 @@ export function PublicDashboard({
         <div className="flex flex-col gap-2 pb-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="flex items-center gap-2.5 text-2xl font-extrabold tracking-tight text-slate-900">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/25">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-red-700 text-white shadow-md shadow-orange-700/25">
                 <ReceiptText className="h-4.5 w-4.5" />
               </span>
               Riwayat Transaksi Publik
@@ -289,7 +289,7 @@ export function PublicDashboard({
                 value={filters.search}
                 onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value }))}
                 placeholder="Cari keterangan, nomor transaksi, atau kategori..."
-                className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#14532D]/15"
+                className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#7C2D12] focus:outline-none focus:ring-2 focus:ring-[#7C2D12]/15"
               />
             </div>
 
@@ -311,7 +311,7 @@ export function PublicDashboard({
                   }
                   className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                     filters.type === opt.id
-                      ? 'bg-white text-[#14532D] shadow-sm'
+                      ? 'bg-white text-[#7C2D12] shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -326,7 +326,7 @@ export function PublicDashboard({
               aria-label="Filter kategori"
               value={filters.category}
               onChange={(e) => setFilters((f) => ({ ...f, category: e.target.value }))}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#14532D] focus:outline-none"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#7C2D12] focus:outline-none"
             >
               <option value="all">Semua Kategori</option>
               {(filters.type === 'all' || filters.type === 'income') && (
@@ -354,21 +354,21 @@ export function PublicDashboard({
               aria-label="Tanggal mulai"
               value={filters.dateFrom}
               onChange={(e) => setFilters((f) => ({ ...f, dateFrom: e.target.value }))}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#14532D] focus:outline-none"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#7C2D12] focus:outline-none"
             />
             <input
               type="date"
               aria-label="Tanggal akhir"
               value={filters.dateTo}
               onChange={(e) => setFilters((f) => ({ ...f, dateTo: e.target.value }))}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#14532D] focus:outline-none"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#7C2D12] focus:outline-none"
             />
 
             <select
               aria-label="Filter bulan"
               value={filters.month}
               onChange={(e) => setFilters((f) => ({ ...f, month: e.target.value }))}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#14532D] focus:outline-none"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#7C2D12] focus:outline-none"
             >
               <option value="all">Semua Bulan</option>
               {MONTHS.map((m) => (
@@ -382,7 +382,7 @@ export function PublicDashboard({
               aria-label="Filter tahun"
               value={filters.year}
               onChange={(e) => setFilters((f) => ({ ...f, year: e.target.value }))}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#14532D] focus:outline-none"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 focus:border-[#7C2D12] focus:outline-none"
             >
               <option value="all">Semua Tahun</option>
               {availableYears.map((y) => (
@@ -398,7 +398,7 @@ export function PublicDashboard({
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[820px] text-left text-sm">
               <thead>
-                <tr className="border-b border-emerald-100 bg-gradient-to-r from-emerald-50 via-teal-50 to-amber-50 text-xs font-bold uppercase tracking-wide text-emerald-900">
+                <tr className="border-b border-amber-100 bg-gradient-to-r from-amber-50 via-red-50 to-amber-50 text-xs font-bold uppercase tracking-wide text-orange-950">
                   <th className="px-4 py-3">Nomor</th>
                   <th className="px-3 py-3">Tanggal</th>
                   <th className="px-3 py-3">Jenis & Kategori</th>
@@ -431,7 +431,7 @@ export function PublicDashboard({
                   filtered.map((tx) => {
                     const showEvidenceBtn = Boolean(tx.evidenceApproved && tx.evidenceUrl);
                     return (
-                      <tr key={tx.id} className="transition-colors hover:bg-emerald-50/70">
+                      <tr key={tx.id} className="transition-colors hover:bg-amber-50/70">
                         <td className="px-4 py-3 font-mono text-xs text-slate-600 whitespace-nowrap">
                           {tx.transactionNumber}
                         </td>
@@ -442,7 +442,7 @@ export function PublicDashboard({
                           <div className="text-xs font-medium text-slate-900">{tx.category}</div>
                           <div
                             className={`text-[11px] font-medium ${
-                              tx.transactionType === 'income' ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                              tx.transactionType === 'income' ? 'text-[#B45309]' : 'text-[#B91C1C]'
                             }`}
                           >
                             {tx.transactionType === 'income' ? 'Pemasukan (+)' : 'Pengeluaran (-)'}
@@ -460,7 +460,7 @@ export function PublicDashboard({
                         </td>
                         <td
                           className={`px-3 py-3 text-right font-mono text-xs font-semibold whitespace-nowrap tabular-nums ${
-                            tx.transactionType === 'income' ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                            tx.transactionType === 'income' ? 'text-[#B45309]' : 'text-[#B91C1C]'
                           }`}
                         >
                           {formatSignedIDR(tx.transactionType, tx.amount)}
@@ -479,7 +479,7 @@ export function PublicDashboard({
                             <span className="text-xs text-slate-400">—</span>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-right font-mono text-xs font-semibold text-[#14532D] whitespace-nowrap tabular-nums">
+                        <td className="px-4 py-3 text-right font-mono text-xs font-semibold text-[#7C2D12] whitespace-nowrap tabular-nums">
                           {formatIDR(tx.runningBalance)}
                         </td>
                       </tr>
@@ -515,7 +515,7 @@ export function PublicDashboard({
                       </div>
                       <p
                         className={`shrink-0 font-mono text-sm font-bold tabular-nums ${
-                          tx.transactionType === 'income' ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                          tx.transactionType === 'income' ? 'text-[#B45309]' : 'text-[#B91C1C]'
                         }`}
                       >
                         {formatSignedIDR(tx.transactionType, tx.amount)}
@@ -525,7 +525,7 @@ export function PublicDashboard({
                       <span>
                         {tx.transactionType === 'income' ? 'Pemasukan' : 'Pengeluaran'} · {tx.category}
                       </span>
-                      <span className="font-mono font-medium text-[#14532D] tabular-nums">
+                      <span className="font-mono font-medium text-[#7C2D12] tabular-nums">
                         Saldo: {formatIDR(tx.runningBalance)}
                       </span>
                     </div>
@@ -576,7 +576,7 @@ export function PublicDashboard({
 
           <div className="space-y-4 border-t border-slate-100 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
             <div className="flex items-start gap-3">
-              <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#14532D]" />
+              <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#7C2D12]" />
               <div>
                 <p className="text-xs text-slate-500">Nama Panitia</p>
                 <p className="text-sm font-medium text-slate-900">
@@ -586,7 +586,7 @@ export function PublicDashboard({
             </div>
 
             <div className="flex items-start gap-3">
-              <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#14532D]" />
+              <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#7C2D12]" />
               <div>
                 <p className="text-xs text-slate-500">Periode Kegiatan</p>
                 <p className="text-sm font-medium text-slate-900">
@@ -603,7 +603,7 @@ export function PublicDashboard({
               <div className="space-y-2 border-t border-slate-100 pt-4">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-slate-700">Capaian Target Dana</span>
-                  <span className="font-mono font-semibold text-[#14532D] tabular-nums">
+                  <span className="font-mono font-semibold text-[#7C2D12] tabular-nums">
                     {targetProgress}%
                   </span>
                 </div>

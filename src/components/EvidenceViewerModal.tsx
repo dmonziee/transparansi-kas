@@ -39,7 +39,7 @@ export function EvidenceViewerModal({ transaction, onClose }: EvidenceViewerModa
               {formatDateID(transaction.transactionDate)} · {transaction.category} ·{' '}
               <span
                 className={`font-mono font-semibold ${
-                  transaction.transactionType === 'income' ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                  transaction.transactionType === 'income' ? 'text-[#B45309]' : 'text-[#B91C1C]'
                 }`}
               >
                 {formatSignedIDR(transaction.transactionType, transaction.amount)}
@@ -58,7 +58,7 @@ export function EvidenceViewerModal({ transaction, onClose }: EvidenceViewerModa
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50 px-5 py-2.5">
           <div className="flex items-center gap-2 text-xs text-slate-600">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#14532D]" />
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#7C2D12]" />
             <span>
               {transaction.evidenceRedacted
                 ? 'Informasi sensitif telah disamarkan sebelum dipublikasikan.'

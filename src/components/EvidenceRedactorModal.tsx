@@ -223,7 +223,7 @@ export function EvidenceRedactorModal({
             type="button"
             onClick={handleApply}
             disabled={!ready}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-4 py-2 text-xs font-medium text-white hover:bg-[#166534] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C2D12] px-4 py-2 text-xs font-medium text-white hover:bg-[#9A3412] disabled:opacity-50"
           >
             <Check className="h-4 w-4" />
             Terapkan Penyamaran

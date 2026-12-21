@@ -3,11 +3,11 @@
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-forest-950: #062e1b;
-  --color-forest-900: #14532d;
-  --color-forest-800: #166534;
-  --color-forest-700: #15803d;
-  --color-forest-50: #f0f7f2;
+  --color-forest-950: #2A130C;
+  --color-forest-900: #7C2D12;
+  --color-forest-800: #9A3412;
+  --color-forest-700: #B45309;
+  --color-forest-50: #FBF3E4;
 }
 
 @layer base {
@@ -19,15 +19,15 @@
   body {
     color: #0f172a;
     background:
-      radial-gradient(1100px 520px at 85% -10%, rgba(16, 185, 129, 0.16), transparent 60%),
+      radial-gradient(1100px 520px at 85% -10%, rgba(217, 119, 6, 0.16), transparent 60%),
       radial-gradient(900px 480px at -10% 0%, rgba(245, 158, 11, 0.12), transparent 55%),
-      radial-gradient(800px 600px at 50% 110%, rgba(20, 184, 166, 0.10), transparent 60%),
-      linear-gradient(180deg, #f2f8f3 0%, #f8faf8 40%, #eef6f0 100%);
+      radial-gradient(800px 600px at 50% 110%, rgba(185, 28, 28, 0.10), transparent 60%),
+      linear-gradient(180deg, #FAF3EA 0%, #FAF6F0 40%, #F5EBDD 100%);
     background-attachment: fixed;
   }
 
   ::selection {
-    background: #14532d;
+    background: #7C2D12;
     color: #fff;
   }
 
@@ -39,9 +39,9 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #16a34a, #14532d);
+    background: linear-gradient(180deg, #C2410C, #7C2D12);
     border-radius: 999px;
-    border: 2px solid #eef6f0;
+    border: 2px solid #F5EBDD;
   }
 }
 
@@ -53,9 +53,9 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(620px 320px at 88% -20%, rgba(52, 211, 153, 0.45), transparent 60%),
+    radial-gradient(620px 320px at 88% -20%, rgba(245, 158, 11, 0.45), transparent 60%),
     radial-gradient(520px 300px at -10% 115%, rgba(245, 158, 11, 0.35), transparent 60%),
-    linear-gradient(125deg, #052e1c 0%, #14532d 38%, #15803d 72%, #0d9488 115%);
+    linear-gradient(125deg, #2A130C 0%, #7C2D12 38%, #B45309 72%, #B91C1C 115%);
 }
 
 .hero-surface::before {
@@ -87,8 +87,8 @@
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.75);
   box-shadow:
-    0 1px 2px rgba(6, 46, 27, 0.05),
-    0 12px 32px -12px rgba(6, 46, 27, 0.18);
+    0 1px 2px rgba(42, 19, 12, 0.05),
+    0 12px 32px -12px rgba(42, 19, 12, 0.18);
 }
 
 .lift {
@@ -97,8 +97,8 @@
 .lift:hover {
   transform: translateY(-3px);
   box-shadow:
-    0 2px 4px rgba(6, 46, 27, 0.06),
-    0 20px 40px -16px rgba(6, 46, 27, 0.28);
+    0 2px 4px rgba(42, 19, 12, 0.06),
+    0 20px 40px -16px rgba(42, 19, 12, 0.28);
 }
 
 @keyframes rise-in {
@@ -121,8 +121,8 @@
 .rise-4 { animation-delay: 0.26s; }
 
 @keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
-  60% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+  60% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
 }
 
 .live-dot {
@@ -137,8 +137,8 @@
 .ratio-bar {
   background-image: linear-gradient(
     90deg,
-    #22c55e 0%,
-    #34d399 35%,
+    #D97706 0%,
+    #F59E0B 35%,
     #f59e0b 65%,
     #ef4444 100%
   );
@@ -147,7 +147,7 @@
 }
 
 .text-gradient {
-  background: linear-gradient(92deg, #14532d 0%, #16a34a 45%, #0d9488 80%, #d97706 115%);
+  background: linear-gradient(92deg, #7C2D12 0%, #C2410C 45%, #B91C1C 80%, #d97706 115%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

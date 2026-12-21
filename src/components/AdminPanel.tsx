@@ -232,7 +232,7 @@ export function AdminPanel({
       <div className="mx-auto flex min-h-[75vh] max-w-md flex-col justify-center px-4 py-12">
         <div className="glass-card rise rounded-3xl p-7 space-y-6">
           <div className="space-y-2 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-lg shadow-emerald-700/30">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-600 to-red-800 text-white shadow-lg shadow-orange-800/30">
               <Lock className="h-6 w-6" />
             </div>
             <h1 className="text-xl font-bold text-slate-900">Login Panel Admin</h1>
@@ -247,7 +247,7 @@ export function AdminPanel({
               <button
                 type="button"
                 onClick={onOpenSetup}
-                className="inline-flex items-center gap-1.5 font-semibold text-[#14532D] underline"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#7C2D12] underline"
               >
                 <Flame className="h-3.5 w-3.5" />
                 Lihat Panduan Konfigurasi Firebase & Vercel
@@ -272,7 +272,7 @@ export function AdminPanel({
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
                 disabled={!fbStatus.configured}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#14532D] focus:outline-none disabled:bg-slate-50"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#7C2D12] focus:outline-none disabled:bg-slate-50"
               />
             </label>
 
@@ -285,14 +285,14 @@ export function AdminPanel({
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 disabled={!fbStatus.configured}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#14532D] focus:outline-none disabled:bg-slate-50"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#7C2D12] focus:outline-none disabled:bg-slate-50"
               />
             </label>
 
             <button
               type="submit"
               disabled={authBusy || !fbStatus.configured}
-              className="w-full rounded-xl bg-gradient-to-r from-emerald-700 to-teal-600 py-2.5 text-sm font-bold text-white shadow-md shadow-emerald-700/25 transition-transform hover:scale-[1.01] disabled:opacity-50"
+              className="w-full rounded-xl bg-gradient-to-r from-orange-800 to-red-700 py-2.5 text-sm font-bold text-white shadow-md shadow-orange-800/25 transition-transform hover:scale-[1.01] disabled:opacity-50"
             >
               {authBusy ? 'Memverifikasi...' : 'Masuk dengan Firebase Auth'}
             </button>
@@ -423,11 +423,11 @@ export function AdminPanel({
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row lg:px-8">
       <aside className="no-print w-full shrink-0 lg:w-64">
-        <div className="hero-surface rounded-3xl p-4 space-y-4 text-white shadow-xl shadow-emerald-900/25 lg:sticky lg:top-24">
+        <div className="hero-surface rounded-3xl p-4 space-y-4 text-white shadow-xl shadow-orange-950/25 lg:sticky lg:top-24">
           <div className="relative z-10 border-b border-white/15 pb-3">
             <p className="text-xs font-bold uppercase tracking-widest text-amber-300">Panel Administrator</p>
             <p className="mt-0.5 truncate text-sm font-bold text-white">{session.fullName}</p>
-            <p className="truncate text-[11px] text-emerald-100/80">{session.email}</p>
+            <p className="truncate text-[11px] text-amber-100/80">{session.email}</p>
           </div>
 
           <nav className="relative z-10 flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
@@ -446,8 +446,8 @@ export function AdminPanel({
                   }}
                   className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-emerald-950 shadow-md shadow-black/25'
-                      : 'text-emerald-50/85 hover:bg-white/12 hover:text-white'
+                      ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-orange-950 shadow-md shadow-black/25'
+                      : 'text-amber-50/85 hover:bg-white/12 hover:text-white'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -501,7 +501,7 @@ export function AdminPanel({
           </div>
         )}
         {actionNotice && (
-          <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-[#14532D]">
+          <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-[#7C2D12]">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>{actionNotice}</span>
           </div>
@@ -520,7 +520,7 @@ export function AdminPanel({
                 <button
                   type="button"
                   onClick={() => setActiveTab('income')}
-                  className="rounded-lg bg-[#14532D] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#166534] whitespace-nowrap"
+                  className="rounded-lg bg-[#7C2D12] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#9A3412] whitespace-nowrap"
                 >
                   + Pemasukan
                 </button>
@@ -535,12 +535,12 @@ export function AdminPanel({
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <div className="hero-surface lift rounded-3xl p-5 text-white shadow-lg shadow-emerald-900/20">
-                <p className="relative z-10 text-xs font-bold uppercase tracking-wide text-emerald-100/90">Saldo Resmi Publik</p>
+              <div className="hero-surface lift rounded-3xl p-5 text-white shadow-lg shadow-orange-950/20">
+                <p className="relative z-10 text-xs font-bold uppercase tracking-wide text-amber-100/90">Saldo Resmi Publik</p>
                 <p className="relative z-10 mt-1.5 font-mono text-xl font-bold tabular-nums">
                   {formatIDR(publicSummary.balance)}
                 </p>
-                <p className="relative z-10 mt-1 text-[11px] text-emerald-100/80">
+                <p className="relative z-10 mt-1 text-[11px] text-amber-100/80">
                   {publicSummary.transactionCount} transaksi tampil publik
                 </p>
               </div>
@@ -555,7 +555,7 @@ export function AdminPanel({
               </div>
               <div className="glass-card lift rounded-3xl p-5">
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Total Pemasukan Aktif</p>
-                <p className="mt-1.5 font-mono text-xl font-bold text-[#15803D] tabular-nums">
+                <p className="mt-1.5 font-mono text-xl font-bold text-[#B45309] tabular-nums">
                   {formatIDR(adminSummary.totalIncome, true)}
                 </p>
                 <p className="mt-1 text-[11px] text-slate-500">{adminSummary.incomeCount} transaksi</p>
@@ -601,7 +601,7 @@ export function AdminPanel({
                             tx.recordStatus === 'cancelled'
                               ? 'text-slate-400 line-through'
                               : tx.transactionType === 'income'
-                                ? 'text-[#15803D]'
+                                ? 'text-[#B45309]'
                                 : 'text-[#B91C1C]'
                           }`}
                         >
@@ -715,7 +715,7 @@ export function AdminPanel({
                                 isCancelled
                                   ? 'text-slate-400 line-through'
                                   : tx.transactionType === 'income'
-                                    ? 'text-[#15803D]'
+                                    ? 'text-[#B45309]'
                                     : 'text-[#B91C1C]'
                               }`}
                             >
@@ -725,7 +725,7 @@ export function AdminPanel({
                               {isCancelled ? (
                                 <span className="text-red-700">Dibatalkan</span>
                               ) : tx.publicationStatus === 'published' ? (
-                                <span className="text-[#15803D]">Dipublikasikan</span>
+                                <span className="text-[#B45309]">Dipublikasikan</span>
                               ) : tx.publicationStatus === 'archived' ? (
                                 <span className="text-slate-500">Diarsipkan</span>
                               ) : (
@@ -768,7 +768,7 @@ export function AdminPanel({
                                           setActionError(err instanceof Error ? err.message : 'Gagal.');
                                         }
                                       }}
-                                      className="rounded border border-emerald-300 bg-emerald-50 px-2 py-1 text-[11px] font-medium text-[#14532D] hover:bg-emerald-100"
+                                      className="rounded border border-amber-300 bg-amber-50 px-2 py-1 text-[11px] font-medium text-[#7C2D12] hover:bg-amber-100"
                                     >
                                       Publikasikan
                                     </button>
@@ -881,7 +881,7 @@ export function AdminPanel({
                             {formatDateTimeWIB(log.timestamp)}
                           </td>
                           <td className="px-3 py-3 text-slate-800 whitespace-nowrap">{log.adminEmail}</td>
-                          <td className="px-3 py-3 font-medium text-[#14532D] whitespace-nowrap">
+                          <td className="px-3 py-3 font-medium text-[#7C2D12] whitespace-nowrap">
                             {ACTION_LABEL[log.action] || log.action}
                           </td>
                           <td className="px-4 py-3 text-slate-700">{log.notes || '-'}</td>
@@ -906,7 +906,7 @@ export function AdminPanel({
             </div>
 
             {settingsMsg && (
-              <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-[#14532D]">
+              <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-[#7C2D12]">
                 {settingsMsg}
               </div>
             )}
@@ -990,7 +990,7 @@ export function AdminPanel({
               <button
                 type="submit"
                 disabled={busyAction}
-                className="rounded-lg bg-[#14532D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#166534] disabled:opacity-50"
+                className="rounded-lg bg-[#7C2D12] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#9A3412] disabled:opacity-50"
               >
                 {busyAction ? 'Menyimpan...' : 'Simpan Pengaturan'}
               </button>
@@ -1049,7 +1049,7 @@ export function AdminPanel({
               <button type="button" onClick={() => setEditTarget(null)} className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-medium text-slate-700">
                 Batal
               </button>
-              <button type="submit" disabled={busyAction} className="rounded-lg bg-[#14532D] px-4 py-2 text-xs font-medium text-white">
+              <button type="submit" disabled={busyAction} className="rounded-lg bg-[#7C2D12] px-4 py-2 text-xs font-medium text-white">
                 {busyAction ? 'Menyimpan...' : 'Simpan Perubahan'}
               </button>
             </div>
@@ -1145,7 +1145,7 @@ export function AdminPanel({
               <button type="button" onClick={() => setCorrectTarget(null)} className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-medium text-slate-700">
                 Batal
               </button>
-              <button type="submit" disabled={busyAction} className="rounded-lg bg-[#14532D] px-4 py-2 text-xs font-medium text-white">
+              <button type="submit" disabled={busyAction} className="rounded-lg bg-[#7C2D12] px-4 py-2 text-xs font-medium text-white">
                 {busyAction ? 'Menyimpan...' : 'Simpan Koreksi'}
               </button>
             </div>

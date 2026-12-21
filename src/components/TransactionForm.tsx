@@ -147,7 +147,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
         </div>
       )}
       {successMsg && (
-        <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-[#14532D]">
+        <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-medium text-[#7C2D12]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{successMsg}</span>
         </div>
@@ -163,7 +163,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
             required
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#14532D]/15"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#7C2D12] focus:outline-none focus:ring-2 focus:ring-[#7C2D12]/15"
           />
         </label>
 
@@ -174,7 +174,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#14532D]/15"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#7C2D12] focus:outline-none focus:ring-2 focus:ring-[#7C2D12]/15"
           >
             {categories.map((c) => (
               <option key={c} value={c}>
@@ -193,12 +193,12 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
             placeholder="Contoh: 1000000"
             value={amountInput}
             onChange={(e) => setAmountInput(e.target.value.replace(/[^\d.,]/g, ''))}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900 focus:border-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#14532D]/15"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm text-slate-900 focus:border-[#7C2D12] focus:outline-none focus:ring-2 focus:ring-[#7C2D12]/15"
           />
           {parsedAmount !== null && (
             <p
               className={`font-mono text-xs font-semibold tabular-nums ${
-                type === 'income' ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                type === 'income' ? 'text-[#B45309]' : 'text-[#B91C1C]'
               }`}
             >
               Terbaca: {type === 'income' ? formatIDR(parsedAmount, true) : `-${formatIDR(parsedAmount)}`}
@@ -213,7 +213,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
           <select
             value={paymentMethod}
             onChange={(e) => setPaymentMethod(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#14532D]/15"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#7C2D12] focus:outline-none focus:ring-2 focus:ring-[#7C2D12]/15"
           >
             {PAYMENT_METHODS.map((m) => (
               <option key={m} value={m}>
@@ -234,7 +234,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
             maxLength={160}
             value={party}
             onChange={(e) => setParty(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#14532D]/15"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#7C2D12] focus:outline-none focus:ring-2 focus:ring-[#7C2D12]/15"
           />
         </label>
 
@@ -246,7 +246,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
             maxLength={500}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#14532D]/15"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-[#7C2D12] focus:outline-none focus:ring-2 focus:ring-[#7C2D12]/15"
           />
         </label>
       </div>
@@ -263,7 +263,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
             </p>
           </div>
           <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100 whitespace-nowrap">
-            <FileUp className="h-3.5 w-3.5 text-[#14532D]" />
+            <FileUp className="h-3.5 w-3.5 text-[#7C2D12]" />
             Pilih Berkas
             <input
               type="file"
@@ -315,7 +315,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
                 type="checkbox"
                 checked={evidenceApproved}
                 onChange={(e) => setEvidenceApproved(e.target.checked)}
-                className="mt-0.5 rounded border-slate-300 accent-[#14532D]"
+                className="mt-0.5 rounded border-slate-300 accent-[#7C2D12]"
               />
               <span>
                 Saya sudah memeriksa bukti ini, memastikan data pribadi (nomor rekening lengkap, telepon, alamat) aman/disamarkan, dan <strong>menyetujui bukti ditampilkan ke publik</strong>.
@@ -334,7 +334,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
               onClick={() => setPubStatus('published')}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                 pubStatus === 'published'
-                  ? 'bg-white text-[#14532D] shadow-sm'
+                  ? 'bg-white text-[#7C2D12] shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -359,7 +359,7 @@ export function TransactionForm({ type, onSubmit, disabled = false }: Transactio
           disabled={submitting || disabled}
           className={`rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-50 whitespace-nowrap ${
             type === 'income'
-              ? 'bg-[#14532D] hover:bg-[#166534]'
+              ? 'bg-[#7C2D12] hover:bg-[#9A3412]'
               : 'bg-[#B91C1C] hover:bg-red-800'
           }`}
         >

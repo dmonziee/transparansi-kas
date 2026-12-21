@@ -42,7 +42,7 @@ export function FirebaseSetupModal({ open, status, onClose }: FirebaseSetupModal
       <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F0F7F2] text-[#14532D]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FBF3E4] text-[#7C2D12]">
               <Flame className="h-5 w-5" />
             </div>
             <div>
@@ -82,9 +82,9 @@ export function FirebaseSetupModal({ open, status, onClose }: FirebaseSetupModal
             </li>
             <li>
               Buat <strong>satu akun admin</strong> di <em>Authentication → Users</em>, salin <strong>UID</strong>-nya, lalu buat dokumen Firestore di{' '}
-              <code className="font-mono text-[#14532D]">/transparansi_admins/&#123;UID&#125;</code> dengan field{' '}
+              <code className="font-mono text-[#7C2D12]">/transparansi_admins/&#123;UID&#125;</code> dengan field{' '}
               <code className="font-mono">uid, email, fullName, role: &quot;admin&quot;, createdAt</code>.
-              Seluruh koleksi aplikasi ini memakai prefiks <code className="font-mono text-[#14532D]">transparansi_</code> (<code className="font-mono">transparansi_transactions</code>, <code className="font-mono">transparansi_admins</code>, <code className="font-mono">transparansi_audit_logs</code>, <code className="font-mono">transparansi_event_settings</code>, <code className="font-mono">transparansi_summary</code>, <code className="font-mono">transparansi_idempotency_keys</code>).
+              Seluruh koleksi aplikasi ini memakai prefiks <code className="font-mono text-[#7C2D12]">transparansi_</code> (<code className="font-mono">transparansi_transactions</code>, <code className="font-mono">transparansi_admins</code>, <code className="font-mono">transparansi_audit_logs</code>, <code className="font-mono">transparansi_event_settings</code>, <code className="font-mono">transparansi_summary</code>, <code className="font-mono">transparansi_idempotency_keys</code>).
             </li>
             <li>
               Deploy aturan keamanan yang sudah tersedia di proyek:
@@ -98,7 +98,7 @@ export function FirebaseSetupModal({ open, status, onClose }: FirebaseSetupModal
               <strong className="text-slate-900">transparansi-kas.vercel.app</strong>.
             </li>
             <li>
-              Tambahkan <code className="font-mono text-[#14532D]">transparansi-kas.vercel.app</code> ke{' '}
+              Tambahkan <code className="font-mono text-[#7C2D12]">transparansi-kas.vercel.app</code> ke{' '}
               <strong>Firebase Console → Authentication → Settings → Authorized domains</strong>.
             </li>
           </ol>
@@ -113,7 +113,7 @@ export function FirebaseSetupModal({ open, status, onClose }: FirebaseSetupModal
                 onClick={handleCopy}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-[#15803D]" /> : <Copy className="h-3.5 w-3.5" />}
+                {copied ? <Check className="h-3.5 w-3.5 text-[#B45309]" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? 'Tersalin' : 'Salin'}
               </button>
             </div>
@@ -133,7 +133,7 @@ export function FirebaseSetupModal({ open, status, onClose }: FirebaseSetupModal
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-[#14532D] px-4 py-2 text-xs font-medium text-white hover:bg-[#166534]"
+            className="rounded-lg bg-[#7C2D12] px-4 py-2 text-xs font-medium text-white hover:bg-[#9A3412]"
           >
             Tutup
           </button>

@@ -106,7 +106,7 @@ export function ReportsSection({
                 onClick={() => setGranularity(tab.id)}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   granularity === tab.id
-                    ? 'bg-white text-[#14532D] shadow-sm'
+                    ? 'bg-white text-[#7C2D12] shadow-sm'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -118,7 +118,7 @@ export function ReportsSection({
           <button
             type="button"
             onClick={handleDownloadPDF}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#14532D] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#166534] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C2D12] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#9A3412] whitespace-nowrap shrink-0"
           >
             <Download className="h-3.5 w-3.5" />
             Unduh PDF
@@ -129,7 +129,7 @@ export function ReportsSection({
             disabled={exportingExcel}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap shrink-0"
           >
-            <FileSpreadsheet className="h-3.5 w-3.5 text-[#15803D]" />
+            <FileSpreadsheet className="h-3.5 w-3.5 text-[#B45309]" />
             {exportingExcel ? 'Menyiapkan...' : 'Unduh Excel'}
           </button>
           <button
@@ -146,7 +146,7 @@ export function ReportsSection({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="glass-card lift rounded-3xl p-5">
           <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Total Pemasukan</p>
-          <p className="mt-1.5 font-mono text-2xl font-bold text-[#15803D] tabular-nums">
+          <p className="mt-1.5 font-mono text-2xl font-bold text-[#B45309] tabular-nums">
             {formatIDR(summary.totalIncome, true)}
           </p>
           <p className="mt-1 text-xs text-slate-500">{summary.incomeCount} transaksi masuk</p>
@@ -158,12 +158,12 @@ export function ReportsSection({
           </p>
           <p className="mt-1 text-xs text-slate-500">{summary.expenseCount} transaksi keluar</p>
         </div>
-        <div className="hero-surface lift rounded-3xl p-5 text-white shadow-lg shadow-emerald-900/20">
-          <p className="relative z-10 text-xs font-bold uppercase tracking-wide text-emerald-100">Saldo Akhir</p>
+        <div className="hero-surface lift rounded-3xl p-5 text-white shadow-lg shadow-orange-950/20">
+          <p className="relative z-10 text-xs font-bold uppercase tracking-wide text-amber-100">Saldo Akhir</p>
           <p className="relative z-10 mt-1.5 font-mono text-2xl font-bold text-white tabular-nums">
             {formatIDR(summary.balance)}
           </p>
-          <p className="relative z-10 mt-1 text-xs text-emerald-100/85">Dihitung via transaksi atomik Firestore</p>
+          <p className="relative z-10 mt-1 text-xs text-amber-100/85">Dihitung via transaksi atomik Firestore</p>
         </div>
       </div>
 
@@ -205,7 +205,7 @@ export function ReportsSection({
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: '12px' }} />
-                  <Bar dataKey="income" name="Pemasukan" fill="#15803D" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="income" name="Pemasukan" fill="#B45309" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="expense" name="Pengeluaran" fill="#B91C1C" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -220,7 +220,7 @@ export function ReportsSection({
           </div>
 
           <div className="space-y-3">
-            <p className="text-xs font-semibold text-[#15803D]">Sumber Pemasukan</p>
+            <p className="text-xs font-semibold text-[#B45309]">Sumber Pemasukan</p>
             {incomeCategories.length === 0 ? (
               <p className="text-xs text-slate-400">Belum ada pemasukan tercatat.</p>
             ) : (
@@ -240,7 +240,7 @@ export function ReportsSection({
                       </div>
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-[#15803D]"
+                          className="h-full rounded-full bg-[#B45309]"
                           style={{ width: `${Math.max(pct, 2)}%` }}
                         />
                       </div>
@@ -314,7 +314,7 @@ export function ReportsSection({
                 periodRows.map((row) => (
                   <tr key={row.periodKey} className="hover:bg-slate-50">
                     <td className="px-5 py-3 font-medium text-slate-900">{row.label}</td>
-                    <td className="px-4 py-3 text-right font-mono text-[#15803D] tabular-nums">
+                    <td className="px-4 py-3 text-right font-mono text-[#B45309] tabular-nums">
                       {formatIDR(row.income, row.income > 0)}
                     </td>
                     <td className="px-4 py-3 text-right font-mono text-[#B91C1C] tabular-nums">
@@ -322,12 +322,12 @@ export function ReportsSection({
                     </td>
                     <td
                       className={`px-4 py-3 text-right font-mono font-medium tabular-nums ${
-                        row.net >= 0 ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                        row.net >= 0 ? 'text-[#B45309]' : 'text-[#B91C1C]'
                       }`}
                     >
                       {formatIDR(row.net, true)}
                     </td>
-                    <td className="px-4 py-3 text-right font-mono font-semibold text-[#14532D] tabular-nums">
+                    <td className="px-4 py-3 text-right font-mono font-semibold text-[#7C2D12] tabular-nums">
                       {formatIDR(row.closingBalance)}
                     </td>
                     <td className="px-5 py-3 text-right font-mono text-slate-600 tabular-nums">
