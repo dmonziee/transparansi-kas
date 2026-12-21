@@ -14,6 +14,7 @@ import {
 import {
   callCloudRecomputeBalances,
   cancelTransactionAtomic,
+  changeAdminPassword,
   correctTransactionAtomic,
   createTransactionAtomic,
   fetchAdminFirestoreData,
@@ -110,6 +111,16 @@ export default function App() {
 
   useEffect(() => {
     void loadPublic();
+    // Sinkron antar perangkat: segarkan data publik berkala & saat tab aktif lagi
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void loadPublic();
+    }, 30000);
+    const onFocus = () => void loadPublic();
+    window.addEventListener('focus', onFocus);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', onFocus);
+    };
   }, [loadPublic]);
 
   useEffect(() => {
@@ -327,6 +338,7 @@ export default function App() {
             onCorrectTransaction={handleCorrectTransaction}
             onSaveSettings={handleSaveSettings}
             onRecomputeBalances={handleRecomputeBalances}
+            onChangePassword={changeAdminPassword}
             onOpenSetup={() => setSetupOpen(true)}
           />
         )}

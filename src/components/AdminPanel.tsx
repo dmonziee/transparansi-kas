@@ -63,7 +63,8 @@ interface AdminPanelProps {
   transactions: TransactionRecord[];
   auditLogs: AuditLogRecord[];
   settings: EventSettings | null;
-  onLogin: (email: string, password: string) => Promise<void>;
+  onLogin: (username: string, password: string) => Promise<void>;
+  onChangePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   onLogout: () => Promise<void>;
   onCreateTransaction: (input: CreateTransactionInput) => Promise<void>;
   onEditDetails: (
@@ -149,12 +150,15 @@ export function AdminPanel({
   onCorrectTransaction,
   onSaveSettings,
   onRecomputeBalances,
+  onChangePassword,
   onOpenSetup,
 }: AdminPanelProps) {
   const [activeTab, setActiveTab] = useState<AdminTab>('dashboard');
-  const [loginEmail, setLoginEmail] = useState(
-    (import.meta.env.VITE_ADMIN_EMAIL || '').trim()
-  );
+  const [loginUsername, setLoginUsername] = useState('admin');
+  const [pwModalOpen, setPwModalOpen] = useState(false);
+  const [pwCurrent, setPwCurrent] = useState('');
+  const [pwNew, setPwNew] = useState('');
+  const [pwConfirm, setPwConfirm] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
@@ -220,9 +224,9 @@ export function AdminPanel({
       setAuthError(null);
       setAuthBusy(true);
       try {
-        await onLogin(loginEmail, loginPassword);
+        await onLogin(loginUsername, loginPassword);
       } catch (err) {
-        setAuthError(err instanceof Error ? err.message : 'Login gagal. Periksa email dan password.');
+        setAuthError(err instanceof Error ? err.message : 'Login gagal. Periksa username dan kata sandi.');
       } finally {
         setAuthBusy(false);
       }
@@ -237,7 +241,7 @@ export function AdminPanel({
             </div>
             <h1 className="text-xl font-bold text-slate-900">Login Panel Admin</h1>
             <p className="text-xs leading-relaxed text-slate-500">
-              Masuk menggunakan akun administrator tunggal yang terdaftar di Firebase Authentication dan Firestore <code className="font-mono">/transparansi_admins/&#123;uid&#125;</code> dengan <code className="font-mono">role: &quot;admin&quot;</code>.
+Masuk menggunakan username dan kata sandi administrator.
             </p>
           </div>
 
@@ -263,21 +267,21 @@ export function AdminPanel({
 
           <form onSubmit={handleAuthSubmit} className="space-y-4">
             <label className="block space-y-1">
-              <span className="text-xs font-medium text-slate-700">Email Admin</span>
+              <span className="text-xs font-medium text-slate-700">Username</span>
               <input
-                type="email"
+                type="text"
                 required
-                autoComplete="email"
-                placeholder="admin@panitia.id"
-                value={loginEmail}
-                onChange={(e) => setLoginEmail(e.target.value)}
+                autoComplete="username"
+                placeholder="admin"
+                value={loginUsername}
+                onChange={(e) => setLoginUsername(e.target.value)}
                 disabled={!fbStatus.configured}
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#7C2D12] focus:outline-none disabled:bg-slate-50"
               />
             </label>
 
             <label className="block space-y-1">
-              <span className="text-xs font-medium text-slate-700">Password</span>
+              <span className="text-xs font-medium text-slate-700">Kata Sandi</span>
               <input
                 type="password"
                 required
@@ -294,7 +298,7 @@ export function AdminPanel({
               disabled={authBusy || !fbStatus.configured}
               className="w-full rounded-xl bg-gradient-to-r from-orange-800 to-red-700 py-2.5 text-sm font-bold text-white shadow-md shadow-orange-800/25 transition-transform hover:scale-[1.01] disabled:opacity-50"
             >
-              {authBusy ? 'Memverifikasi...' : 'Masuk dengan Firebase Auth'}
+              {authBusy ? 'Memverifikasi...' : 'Masuk'}
             </button>
           </form>
         </div>
@@ -427,7 +431,7 @@ export function AdminPanel({
           <div className="relative z-10 border-b border-white/15 pb-3">
             <p className="text-xs font-bold uppercase tracking-widest text-amber-300">Panel Administrator</p>
             <p className="mt-0.5 truncate text-sm font-bold text-white">{session.fullName}</p>
-            <p className="truncate text-[11px] text-amber-100/80">{session.email}</p>
+            <p className="truncate text-[11px] text-amber-100/80">@{session.username}</p>
           </div>
 
           <nav className="relative z-10 flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
@@ -458,6 +462,14 @@ export function AdminPanel({
           </nav>
 
           <div className="relative z-10 border-t border-white/15 pt-3 flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => { setPwModalOpen(true); setPwCurrent(''); setPwNew(''); setPwConfirm(''); }}
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
+            >
+              <Lock className="h-3.5 w-3.5" />
+              Ganti Kata Sandi
+            </button>
             <button
               type="button"
               onClick={async () => {
@@ -1150,6 +1162,53 @@ export function AdminPanel({
               </button>
               <button type="submit" disabled={busyAction} className="rounded-lg bg-[#7C2D12] px-4 py-2 text-xs font-medium text-white">
                 {busyAction ? 'Menyimpan...' : 'Simpan Koreksi'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Modal Ganti Kata Sandi */}
+      {pwModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true">
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setActionError(null);
+              if (pwNew !== pwConfirm) { setActionError('Kata sandi baru dan konfirmasi tidak sama.'); return; }
+              setBusyAction(true);
+              try {
+                await onChangePassword(pwCurrent, pwNew);
+                setPwModalOpen(false);
+                setActionNotice('Kata sandi berhasil diganti. Gunakan kata sandi baru pada login berikutnya.');
+              } catch (err) {
+                setActionError(err instanceof Error ? err.message : 'Gagal mengganti kata sandi.');
+              } finally { setBusyAction(false); }
+            }}
+            className="w-full max-w-md glass-card rounded-3xl p-6 shadow-xl space-y-4"
+          >
+            <div className="flex items-start justify-between">
+              <h2 className="text-base font-bold text-slate-900">Ganti Kata Sandi</h2>
+              <button type="button" onClick={() => setPwModalOpen(false)} className="text-slate-400 hover:text-slate-700" aria-label="Tutup">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-slate-700">Kata Sandi Saat Ini</span>
+              <input type="password" required autoComplete="current-password" value={pwCurrent} onChange={(e) => setPwCurrent(e.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-slate-700">Kata Sandi Baru</span>
+              <input type="password" required minLength={6} autoComplete="new-password" value={pwNew} onChange={(e) => setPwNew(e.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-slate-700">Ulangi Kata Sandi Baru</span>
+              <input type="password" required minLength={6} autoComplete="new-password" value={pwConfirm} onChange={(e) => setPwConfirm(e.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </label>
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={() => setPwModalOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-medium text-slate-700">Batal</button>
+              <button type="submit" disabled={busyAction} className="rounded-lg bg-[#7C2D12] px-4 py-2 text-xs font-bold text-white">
+                {busyAction ? 'Menyimpan...' : 'Simpan Kata Sandi Baru'}
               </button>
             </div>
           </form>

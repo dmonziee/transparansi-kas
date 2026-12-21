@@ -1,4 +1,10 @@
-import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import {
+  EmailAuthProvider,
+  reauthenticateWithCredential,
+  signInWithEmailAndPassword,
+  signOut,
+  updatePassword,
+} from 'firebase/auth';
 import {
   collection,
   doc,
@@ -146,6 +152,7 @@ export async function verifyAdminDocument(uid: string): Promise<AdminSession | n
     return {
       uid,
       email: String(data.email || auth?.currentUser?.email || ''),
+      username: String(data.username || 'admin'),
       fullName: String(data.fullName || 'Administrator Utama'),
     };
   } catch (err) {
@@ -153,14 +160,31 @@ export async function verifyAdminDocument(uid: string): Promise<AdminSession | n
   }
 }
 
+export const ADMIN_USERNAME = 'admin';
+
 export async function loginAdminWithFirebase(
-  email: string,
+  username: string,
   password: string
 ): Promise<AdminSession> {
   if (!auth || !db) {
     throw new Error('Firebase Authentication belum dikonfigurasi.');
   }
-  const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+  const uname = username.trim().toLowerCase();
+  let email: string;
+  if (uname === ADMIN_USERNAME) {
+    email =
+      (import.meta.env.VITE_ADMIN_EMAIL || '').trim() || 'akunsultan383@gmail.com';
+  } else if (uname.includes('@')) {
+    email = uname;
+  } else {
+    throw new Error('Username tidak dikenal. Gunakan username administrator yang terdaftar.');
+  }
+  let cred;
+  try {
+    cred = await signInWithEmailAndPassword(auth, email, password);
+  } catch {
+    throw new Error('Username atau kata sandi salah. Periksa kembali lalu coba lagi.');
+  }
   const adminRecord = await verifyAdminDocument(cred.user.uid);
   if (!adminRecord) {
     await signOut(auth);
@@ -174,6 +198,28 @@ export async function loginAdminWithFirebase(
 export async function logoutAdminFirebase(): Promise<void> {
   if (!auth) return;
   await signOut(auth);
+}
+
+export async function changeAdminPassword(
+  currentPassword: string,
+  newPassword: string
+): Promise<void> {
+  if (!auth?.currentUser?.email) {
+    throw new Error('Login administrator diperlukan.');
+  }
+  if (newPassword.length < 6) {
+    throw new Error('Kata sandi baru minimal 6 karakter.');
+  }
+  const credential = EmailAuthProvider.credential(
+    auth.currentUser.email,
+    currentPassword
+  );
+  try {
+    await reauthenticateWithCredential(auth.currentUser, credential);
+  } catch {
+    throw new Error('Kata sandi saat ini salah.');
+  }
+  await updatePassword(auth.currentUser, newPassword);
 }
 
 // =========================================================================

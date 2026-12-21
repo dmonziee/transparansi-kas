@@ -1,0 +1,16 @@
+{
+  "name": "TRANSPARANSI KAS",
+  "short_name": "Transparansi Kas",
+  "description": "Pengelolaan dan transparansi keuangan panitia kegiatan masyarakat",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2A130C",
+  "theme_color": "#7C2D12",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

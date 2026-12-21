@@ -129,6 +129,7 @@ export interface FirebaseConnectionStatus {
 export interface AdminSession {
   uid: string;
   email: string;
+  username: string;
   fullName: string;
 }
 
